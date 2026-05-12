@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuyanaRoots — Sabores & Artesanías Auténticas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:  #006B3F;
+      --gold:   #FCD116;
+      --red:    #CE1126;
+      --black:  #0D0D0D;
+      --cream:  #FAF6EF;
+      --gray:   #6B6B6B;
+      --border: #E2DDD5;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--black); overflow-x: hidden; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 4rem; background: var(--cream); border-bottom: 1px solid var(--border); animation: slideDown .6s ease both; }
+    @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -.5px; color: var(--green); text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: .875rem; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; color: var(--black); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta { background: var(--green); color: #fff !important; padding: .55rem 1.4rem; border-radius: 2px; font-size: .8rem !important; letter-spacing: 1px; transition: background .2s !important; }
+    .nav-cta:hover { background: #004d2d !important; }
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem; animation: fadeUp .9s .2s ease both; }
+    .hero-tag { display: inline-block; font-size: .72rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--green); border: 1px solid var(--green); padding: .35rem 1rem; border-radius: 2px; margin-bottom: 2rem; width: fit-content; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5.5rem); line-height: 1.05; margin-bottom: 1.5rem; }
+    .hero-title em { color: var(--green); font-style: italic; }
+    .hero-sub { font-size: 1.05rem; color: var(--gray); line-height: 1.7; max-width: 440px; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--green); color: #fff; padding: .9rem 2.2rem; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 500; letter-spacing: .5px; border-radius: 2px; text-decoration: none; transition: background .2s, transform .15s; }
+    .btn-primary:hover { background: #004d2d; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--black); padding: .9rem 2.2rem; border: 1.5px solid var(--black); cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 500; border-radius: 2px; text-decoration: none; transition: background .2s, color .2s, transform .15s; }
+    .btn-outline:hover { background: var(--black); color: #fff; transform: translateY(-2px); }
+    .hero-right { position: relative; overflow: hidden; background: var(--green); animation: fadeIn 1s .3s ease both; }
+    .hero-right::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1596797038530-2c107229654b?w=900&q=80') center/cover no-repeat; opacity: .45; mix-blend-mode: luminosity; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,107,63,.85) 0%, rgba(0,107,63,.4) 100%); }
+    .hero-badge { position: absolute; bottom: 3rem; left: 3rem; background: var(--gold); color: var(--black); padding: 1.4rem 1.8rem; border-radius: 2px; font-family: 'Playfair Display', serif; animation: fadeUp .9s .6s ease both; }
+    .hero-badge .big { font-size: 2.5rem; font-weight: 800; display: block; line-height: 1; }
+    .hero-badge .small { font-size: .75rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; }
+    .hero-flag { position: absolute; top: 3rem; right: 3rem; display: flex; flex-direction: column; gap: 4px; animation: fadeIn 1s .8s ease both; }
+    .flag-stripe { height: 5px; border-radius: 1px; }
+    .flag-stripe.g { background: var(--green); width: 60px; }
+    .flag-stripe.y { background: var(--gold); width: 45px; }
+    .flag-stripe.r { background: var(--red); width: 30px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stat-item { padding: 2.5rem 2rem; text-align: center; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 800; color: var(--green); display: block; }
+    .stat-label { font-size: .8rem; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; }
+    .section { padding: 6rem 4rem; }
+    .section-tag { font-size: .72rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green); display: block; margin-bottom: .75rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 3rem); margin-bottom: 1rem; line-height: 1.15; }
+    .section-sub { font-size: 1rem; color: var(--gray); max-width: 540px; line-height: 1.7; }
+    .products-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; }
+    .products-header a { font-size: .85rem; color: var(--green); font-weight: 500; text-decoration: underline; }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); }
+    .product-card { background: var(--cream); overflow: hidden; cursor: pointer; transition: transform .25s; position: relative; }
+    .product-card:hover { transform: translateY(-4px); z-index: 2; box-shadow: 0 20px 40px rgba(0,0,0,.12); }
+    .product-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; filter: saturate(.9); transition: filter .3s, transform .4s; }
+    .product-card:hover .product-img { filter: saturate(1.1); transform: scale(1.03); }
+    .product-img-wrap { overflow: hidden; }
+    .product-body { padding: 1.5rem; }
+    .product-origin { font-size: .7rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); margin-bottom: .4rem; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: .5rem; }
+    .product-desc { font-size: .85rem; color: var(--gray); line-height: 1.6; margin-bottom: 1.2rem; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 800; color: var(--green); }
+    .product-add { background: var(--black); color: #fff; border: none; padding: .5rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: .8rem; font-weight: 500; cursor: pointer; border-radius: 2px; transition: background .2s; }
+    .product-add:hover { background: var(--green); }
+    .product-card.featured { grid-column: span 2; }
+    .product-card.featured .product-img { aspect-ratio: 16/7; }
+    .banner { margin: 0 4rem; background: var(--green); padding: 5rem 4rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; position: relative; overflow: hidden; }
+    .banner::before { content: 'GUYANA'; position: absolute; right: -1rem; top: 50%; transform: translateY(-50%); font-family: 'Playfair Display', serif; font-size: 12rem; font-weight: 800; color: rgba(255,255,255,.06); line-height: 1; pointer-events: none; }
+    .banner-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3.5rem); color: #fff; line-height: 1.1; max-width: 540px; }
+    .banner-title em { color: var(--gold); font-style: italic; }
+    .btn-gold { background: var(--gold); color: var(--black); padding: 1rem 2.5rem; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 600; border-radius: 2px; white-space: nowrap; text-decoration: none; transition: opacity .2s, transform .15s; }
+    .btn-gold:hover { opacity: .85; transform: translateY(-2px); }
+    .crafts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+    .craft-card { text-align: center; cursor: pointer; }
+    .craft-circle { width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin-bottom: 1.2rem; border: 3px solid var(--border); transition: border-color .25s, transform .25s; }
+    .craft-card:hover .craft-circle { border-color: var(--green); transform: scale(1.04); }
+    .craft-circle img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: filter .3s; }
+    .craft-card:hover .craft-circle img { filter: saturate(1.1); }
+    .craft-name { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: .3rem; }
+    .craft-price { font-size: .85rem; color: var(--green); font-weight: 500; }
+    .why { background: var(--black); color: #fff; }
+    .why .section-tag { color: var(--gold); }
+    .why .section-title { color: #fff; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin-top: 3.5rem; }
+    .why-item { border-top: 2px solid var(--gold); padding-top: 1.5rem; }
+    .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .why-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: .75rem; color: #fff; }
+    .why-text { font-size: .9rem; color: rgba(255,255,255,.55); line-height: 1.7; }
+    footer { border-top: 1px solid var(--border); padding: 3rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 800; color: var(--green); text-decoration: none; }
+    .footer-logo span { color: var(--gold); }
+    .footer-note { font-size: .8rem; color: var(--gray); }
+    .footer-flag { display: flex; gap: 6px; align-items: center; }
+    .fflag { width: 20px; height: 14px; background: linear-gradient(to bottom, var(--green) 33%, var(--gold) 33% 66%, var(--red) 66%); border-radius: 2px; }
+    .footer-flag span { font-size: .8rem; color: var(--gray); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 3rem 1.5rem; }
+      .stats { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .section { padding: 4rem 1.5rem; }
+      .products-grid { grid-template-columns: 1fr; }
+      .product-card.featured { grid-column: span 1; }
+      .banner { margin: 0 1.5rem; padding: 3rem 2rem; grid-template-columns: 1fr; }
+      .crafts-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="#">Guyana<span>Roots</span></a>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#artesanias">Artesanías</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#productos" class="nav-cta">Comprar ahora</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">🌿 Directamente desde Guyana</span>
+    <h1 class="hero-title">Lo mejor de<br><em>Guyana</em><br>en tus manos</h1>
+    <p class="hero-sub">Alimentos auténticos, artesanías y sabores únicos del corazón del Caribe y la Amazonia. Cada producto cuenta una historia de tierra, tradición y comunidad.</p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn-primary">Explorar productos</a>
+      <a href="#nosotros" class="btn-outline">Conocer más</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-overlay"></div>
+    <div class="hero-badge"><span class="big">100%</span><span class="small">Origen garantizado</span></div>
+    <div class="hero-flag">
+      <div class="flag-stripe g"></div>
+      <div class="flag-stripe y"></div>
+      <div class="flag-stripe r"></div>
+    </div>
+  </div>
+</section>
+<div class="stats">
+  <div class="stat-item"><span class="stat-num">214+</span><span class="stat-label">Años de tradición</span></div>
+  <div class="stat-item"><span class="stat-num">40+</span><span class="stat-label">Productos únicos</span></div>
+  <div class="stat-item"><span class="stat-num">9</span><span class="stat-label">Regiones productoras</span></div>
+</div>
+<section class="section" id="productos">
+  <div class="products-header">
+    <div>
+      <span class="section-tag">Selección especial</span>
+      <h2 class="section-title">Alimentos típicos</h2>
+      <p class="section-sub">Los sabores más representativos de Guyana, exportados con el mayor cuidado.</p>
+    </div>
+    <a href="#">Ver todos →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card featured">
+      <div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=900&q=80" alt="Azúcar Demerara" /></div>
+      <div class="product-body">
+        <p class="product-origin">Región de Demerara</p>
+        <h3 class="product-name">Azúcar Demerara Dorada</h3>
+        <p class="product-desc">El azúcar morena más famosa del mundo. Cristales gruesos dorados y un toque acaramelado único, exportada desde Guyana por más de dos siglos.</p>
+        <div class="product-footer"><span class="product-price">$8.50 / kg</span><button class="product-add">+ Agregar</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1611080626919-7cf5a9041525?w=600&q=80" alt="Ron El Dorado" /></div>
+      <div class="product-body">
+        <p class="product-origin">Destilería El Dorado</p>
+        <h3 class="product-name">Ron El Dorado 12 Años</h3>
+        <p class="product-desc">Premiado internacionalmente. Aroma profundo con notas de vainilla, frutas secas y roble.</p>
+        <div class="product-footer"><span class="product-price">$34.00</span><button class="product-add">+ Agregar</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1516684732162-798a0062be99?w=600&q=80" alt="Arroz" /></div>
+      <div class="product-body">
+        <p class="product-origin">Berbice / Essequibo</p>
+        <h3 class="product-name">Arroz Parboiled Premium</h3>
+        <p class="product-desc">Uno de los mayores exportadores de arroz del Caribe. Grano largo, consistencia perfecta.</p>
+        <div class="product-footer"><span class="product-price">$5.20 / kg</span><button class="product-add">+ Agregar</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=600&q=80" alt="Cacao" /></div>
+      <div class="product-body">
+        <p class="product-origin">Selva tropical</p>
+        <h3 class="product-name">Cacao Fino Silvestre</h3>
+        <p class="product-desc">Cosechado en la selva amazónica. Variedad criolla, sabor complejo y floral.</p>
+        <div class="product-footer"><span class="product-price">$12.00 / 250g</span><button class="product-add">+ Agregar</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Curry" /></div>
+      <div class="product-body">
+        <p class="product-origin">Mezcla tradicional</p>
+        <h3 class="product-name">Curry Guyanese Blend</h3>
+        <p class="product-desc">La influencia Indo-Guyanese en un frasco. Mezcla aromática con cúrcuma, comino y pimienta.</p>
+        <div class="product-footer"><span class="product-price">$7.80 / 150g</span><button class="product-add">+ Agregar</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="banner">
+  <h2 class="banner-title">Guyana: la costa de <em>Oro</em> del Caribe Sur</h2>
+  <a href="#artesanias" class="btn-gold">Ver artesanías →</a>
+</div>
+<section class="section" id="artesanias">
+  <span class="section-tag">Hecho a mano</span>
+  <h2 class="section-title">Artesanías Amerindias</h2>
+  <p class="section-sub">Creadas por las comunidades indígenas Wapishana, Makushi y Arawak, cada pieza es única e irrepetible.</p>
+  <div class="crafts-grid">
+    <div class="craft-card">
+      <div class="craft-circle"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&q=80" alt="Canasta" /></div>
+      <h4 class="craft-name">Canastas Wapishana</h4>
+      <span class="craft-price">desde $28.00</span>
+    </div>
+    <div class="craft-card">
+      <div class="craft-circle"><img src="https://images.unsplash.com/photo-1594040226829-7f251ab46d80?w=400&q=80" alt="Hamaca" /></div>
+      <h4 class="craft-name">Hamacas Tradicionales</h4>
+      <span class="craft-price">desde $55.00</span>
+    </div>
+    <div class="craft-card">
+      <div class="craft-circle"><img src="https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?w=400&q=80" alt="Joyería" /></div>
+      <h4 class="craft-name">Joyería de Semillas</h4>
+      <span class="craft-price">desde $15.00</span>
+    </div>
+    <div class="craft-card">
+      <div class="craft-circle"><img src="https://images.unsplash.com/photo-1520637736862-4d197d17c39a?w=400&q=80" alt="Cerámica" /></div>
+      <h4 class="craft-name">Cerámica Makushi</h4>
+      <span class="craft-price">desde $40.00</span>
+    </div>
+  </div>
+</section>
+<section class="section why" id="nosotros">
+  <span class="section-tag">¿Por qué GuyanaRoots?</span>
+  <h2 class="section-title">Auténtico. Justo. Sostenible.</h2>
+  <div class="why-grid">
+    <div class="why-item"><div class="why-icon">🌿</div><h4 class="why-title">Origen verificado</h4><p class="why-text">Cada producto viene directamente de productores locales en Guyana, con certificación de procedencia y comercio justo.</p></div>
+    <div class="why-item"><div class="why-icon">🤝</div><h4 class="why-title">Apoyo comunitario</h4><p class="why-text">El 15% de cada compra regresa directamente a las comunidades indígenas y pequeños agricultores.</p></div>
+    <div class="why-item"><div class="why-icon">🌍</div><h4 class="why-title">Exportación sostenible</h4><p class="why-text">Guyana tiene el 85% de su territorio cubierto por selva tropical. Nuestros productos respetan ese patrimonio natural único.</p></div>
+  </div>
+</section>
+<footer>
+  <a class="footer-logo" href="#">Guyana<span>Roots</span></a>
+  <p class="footer-note">© 2025 GuyanaRoots · República Cooperativa de Guyana</p>
+  <div class="footer-flag"><div class="fflag"></div><span>Georgetown, Guyana 🇬🇾</span></div>
+</footer>
+<script>
+  document.querySelectorAll('.product-add').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const orig = this.textContent;
+      this.textContent = '✓ Agregado';
+      this.style.background = 'var(--green)';
+      setTimeout(() => { this.textContent = orig; this.style.background = ''; }, 1500);
+    });
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.animation = 'fadeUp .7s ease both'; observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.product-card, .craft-card, .why-item, .stat-item').forEach(el => { el.style.opacity = '0'; observer.observe(el); });
+</script>
+</body>
+</html>
